@@ -1,0 +1,1249 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia Engenharia de Processos</title>
+<meta name="description" content="Base de conhecimento do Pencil: um artigo por etapa da plataforma — ambientes, fluxos, editor BPMN/VSM, aprovações, relatórios, 5S, Gestão de Risco, Ramp-Up e administração — com etiquetas e links relacionados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+<script>try{document.documentElement.setAttribute('data-theme', localStorage.getItem('pencil_theme')||'dark');}catch(e){}</script>
+<style>
+:root{
+  --bg:#07070f; --bg2:#0c0d1c; --panel:#10111f; --panel2:#171829; --line:#262840;
+  --text:#e9e9ff; --muted:#9c9ca1; --dim:#6b6d85;
+  --blue:#16c15a; --blue2:#4ade80; --cyan:#2dd4bf; --green:#34d399; --red:#f87171; --accent:#0f7a3d;
+  --amber:#fbbf24;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;
+  --shadow:0 2px 10px rgba(0,0,0,.28);
+  --bar-bg:rgba(10,11,23,.85);
+  --code-bg:#171829;
+  --glow:rgba(22,193,90,.4);
+}
+:root[data-theme="light"]{
+  --bg:#f7f7fb; --bg2:#ededfa; --panel:#ffffff; --panel2:#f1f1fa; --line:#dcdcef;
+  --text:#14142b; --muted:#6b6d85; --dim:#9a9ab0;
+  --blue:#0e9448; --blue2:#0b7a3b; --cyan:#0d9488; --green:#0f9d67; --red:#dc3d34; --accent:#0b5c2e;
+  --amber:#b45309;
+  --shadow:0 1px 3px rgba(20,20,43,.06);
+  --bar-bg:rgba(255,255,255,.88);
+  --code-bg:#f1f1fa;
+  --glow:rgba(14,148,72,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M32 0H0V32' fill='none' stroke='%234ade80' stroke-opacity='.05' stroke-width='1'/%3E%3C/svg%3E");color:var(--text);font-family:'Inter',sans-serif;font-size:15.5px;line-height:1.7;-webkit-font-smoothing:antialiased}
+:root[data-theme="light"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M32 0H0V32' fill='none' stroke='%230b7a3b' stroke-opacity='.055' stroke-width='1'/%3E%3C/svg%3E")}
+a{color:var(--blue2)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
+::-webkit-scrollbar-track{background:transparent}
+
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:0 22px;height:58px;
+  border-bottom:1px solid var(--line);background:var(--bar-bg);backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand .logo{height:44px;display:flex;align-items:center;flex-shrink:0}
+.brand .word{font-family:'Poppins',sans-serif;font-weight:800;letter-spacing:-.01em;font-size:15px;white-space:nowrap;color:var(--blue2)}
+.logo-dark,.logo-light{height:100%;width:auto;object-fit:contain}
+.logo-light{display:none}
+:root[data-theme="light"] .logo-dark{display:none}
+:root[data-theme="light"] .logo-light{display:block}
+.topbar .tag{font-size:11px;letter-spacing:.06em;padding:3px 9px;border-radius:20px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.topbar .spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:8px;padding:8px 14px;font-size:13px;font-weight:500;text-decoration:none;cursor:pointer;transition:.15s;font-family:inherit}
+.btn:hover{border-color:var(--blue);color:var(--blue2)}
+.theme-toggle{padding:8px 9px}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:3px;border-radius:4px}
+
+/* ===== shell: sidebar + conteúdo ===== */
+.shell{display:flex;align-items:flex-start;max-width:1180px;margin:0 auto}
+.side{width:252px;flex:0 0 252px;padding:26px 14px 60px;position:sticky;top:58px;max-height:calc(100vh - 58px);overflow-y:auto;border-right:1px solid var(--line)}
+.side-search{padding:0 10px 14px}
+.side-search-box{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--panel2)}
+.side-search-box svg{flex:0 0 auto;color:var(--dim)}
+.side-search-box input{border:none;background:none;outline:none;color:var(--text);font-size:13px;font-family:inherit;width:100%}
+.side-search-box input::placeholder{color:var(--dim)}
+.side-group{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);font-weight:600;margin:20px 10px 6px}
+.side-group:first-child{margin-top:2px}
+.side a{display:block;padding:6px 10px;border-radius:7px;color:var(--muted);text-decoration:none;font-size:13.5px;line-height:1.4}
+.side a:hover{background:var(--panel2);color:var(--text)}
+.side a.active{background:var(--panel2);color:var(--blue2);font-weight:600}
+.side-tags{display:flex;flex-wrap:wrap;gap:6px;padding:2px 10px 10px}
+.side-empty{padding:4px 10px;color:var(--dim);font-size:13px}
+.main{flex:1;min-width:0}
+.wrap{max-width:740px;margin:0 auto;padding:48px 32px 96px}
+.doc h1{font-family:'Space Grotesk';font-weight:500;font-size:clamp(24px,3.6vw,32px);line-height:1.2;margin-bottom:6px}
+.doc .lede{color:var(--blue2);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;margin-bottom:10px}
+.doc h2{font-family:'Space Grotesk';font-weight:500;font-size:21px;margin:38px 0 14px;padding-top:8px;border-top:1px solid var(--line);scroll-margin-top:76px}
+.doc h2:first-of-type{border-top:none;margin-top:22px}
+.doc h3{font-family:'Space Grotesk';font-weight:500;font-size:16px;margin:22px 0 10px;color:var(--blue2);scroll-margin-top:76px}
+.doc p{margin:12px 0;color:var(--text)}
+.doc ul,.doc ol{margin:12px 0;padding-left:22px}
+.doc li{margin:6px 0}
+.doc li ul,.doc li ol{margin:6px 0}
+.doc strong{color:var(--text);font-weight:600}
+.doc code{background:var(--code-bg);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.9em;font-family:ui-monospace,'SF Mono',Consolas,monospace}
+.doc pre{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:14px 0}
+.doc pre code{background:none;border:none;padding:0}
+.doc blockquote{border-left:3px solid var(--blue);background:var(--panel);border-radius:0 10px 10px 0;padding:4px 18px;margin:20px 0;color:var(--muted)}
+.doc blockquote strong{color:var(--text)}
+.doc hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+.doc .tbl-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+.doc table{width:100%;border-collapse:collapse;font-size:13.5px}
+.doc th{text-align:left;background:var(--panel2);padding:10px 14px;border-bottom:1px solid var(--line);font-weight:600}
+.doc td{padding:10px 14px;border-bottom:1px solid var(--line)}
+.doc tr:last-child td{border-bottom:none}
+.doc a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.doc a:hover{text-decoration-color:var(--blue2)}
+.state{color:var(--muted);font-size:14px;padding:40px 0}
+.state a{color:var(--blue2)}
+
+/* ===== etiquetas (chips) e wiki-links ===== */
+.chip{display:inline-flex;align-items:center;font-size:11.5px;padding:3px 10px;border-radius:20px;border:1px solid var(--line);color:var(--muted);text-decoration:none !important;background:var(--panel2);white-space:nowrap}
+.chip:hover{border-color:var(--blue);color:var(--blue2)}
+.chip.active{border-color:var(--blue);color:var(--blue2);background:var(--panel)}
+.doc .tagline{margin:16px 0;display:flex;flex-wrap:wrap;gap:8px}
+.doc .wikilink{text-decoration-style:dotted}
+.doc .wikilink-missing{color:var(--dim);text-decoration:line-through;cursor:default}
+.taglist-results{list-style:none;padding:0;margin:16px 0}
+.taglist-results li{margin:10px 0}
+.taglist-results a{font-size:15px;text-decoration:none;color:var(--text)}
+.taglist-results a:hover{color:var(--blue2)}
+
+@media (max-width: 860px){
+  .shell{flex-direction:column}
+  .side{position:static;width:100%;flex:none;max-height:none;border-right:none;border-bottom:1px solid var(--line);padding:16px}
+  .wrap{padding:32px 20px 72px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Pencil — início do site">
+    <span class="logo"><img class="logo-dark" src="assets/Logo-Zagonel-full-white.png" alt="Zagonel"><img class="logo-light" src="assets/Logo-Zagonel-full-black.png" alt="Zagonel"></span>
+  </a>
+  <span class="tag">Guia</span>
+  <span class="spacer"></span>
+  <button class="btn theme-toggle" id="themeBtn" onclick="toggleTheme()" title="Mudar o tema" aria-label="Mudar o tema"></button>
+  <a class="btn" href="pencil.html">Abrir a plataforma</a>
+</header>
+
+<div class="shell">
+  <nav class="side" id="side">
+    <div class="side-search">
+      <div class="side-search-box">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="sideSearch" type="text" placeholder="Buscar artigos ou etiquetas" autocomplete="off" oninput="onSideSearch(this.value)">
+      </div>
+    </div>
+    <div id="sideList"></div>
+  </nav>
+  <main class="main">
+    <div class="wrap">
+      <article class="doc" id="doc">
+        <p class="state">Carregando a documentação…</p>
+      </article>
+    </div>
+  </main>
+</div>
+
+<!-- Cópias embutidas de cada artigo de wiki/*.md, usadas quando o arquivo é aberto direto do disco
+     (sem servidor, o fetch() abaixo é bloqueado por CORS). SEMPRE que um artigo em wiki/*.md mudar,
+     cole o conteúdo novo aqui também, no bloco <script> de mesmo slug — as duas cópias precisam ficar
+     idênticas, ou o conteúdo visto localmente (sem servidor) diverge do conteúdo publicado. -->
+<script type="text/plain" id="wiki-src-conceitos-chave"># Conceitos-chave da plataforma
+
+## Introdução
+
+Antes de abrir qualquer tela do Pencil, vale entender um punhado de termos que se repetem em toda a plataforma — **Ambiente**, **Fluxo**, **Versão**, **Status**, **Papel** e **Grupo de permissão**. Eles formam o vocabulário comum de toda a documentação e explicam por que a mesma pessoa pode ter acesso total num lugar e quase nenhum em outro. Quem entende essas peças de saída evita boa parte da confusão nas primeiras semanas de uso.
+
+## Desenvolvimento
+
+### O espaço de trabalho: Ambiente e Fluxo
+
+Um **Ambiente** é um espaço isolado para agrupar os fluxos de uma área, cliente ou projeto — cada ambiente tem seus próprios fluxos e seus próprios membros, sem vazamento de dados entre um e outro. Dentro de um ambiente vivem os **Fluxos**: diagramas em notação **BPMN 2.0** ou **VSM** (mapeamento de fluxo de valor) que representam um processo real da operação.
+
+Todo fluxo carrega um número de **Versão**. Publicar ou usar "Criar Nova Versão" avança esse número e guarda um retrato da versão anterior no histórico, o que permite comparar o que mudou de uma revisão para outra.
+
+### Ciclo de vida: Status do fluxo
+
+Todo fluxo está sempre em um destes três estados:
+
+| Status | O que significa |
+|---|---|
+| Em edição (rascunho) | O autor pode mudar tudo livremente. |
+| Pedido de aprovação | Enviado para revisão, bloqueado para edição até alguém com permissão de aprovar decidir. |
+| Publicado | Versão oficial, visível a todo o ambiente, bloqueada para edição (a menos que seja reaberta). |
+
+### Quem pode fazer o quê: Papel, Grupo e Super Admin
+
+Cada pessoa é **Admin** ou **Membro** de cada ambiente do qual participa — o mesmo papel não vale para outro ambiente (dá para ser admin em um e membro comum em outro). Quem é admin do ambiente tem acesso total ali; um membro comum depende do(s) **Grupo(s) de permissão** atribuídos a ele naquele ambiente específico, definidos em Administração → Grupos. Um grupo controla, recurso por recurso (Fluxos, Cubo de Decisão, Ramp-Up, 5S, Gestão de Risco, Solicitações), o que a pessoa pode ver, criar, editar, aprovar ou excluir — e só vale **naquele** ambiente.
+
+Fora dos ambientes existe um papel de plataforma: o **Super Admin**, que enxerga e entra em qualquer ambiente, cria ambientes novos e promove outras pessoas a Super Admin.
+
+Por fim, o vínculo com um ambiente é sempre por **convite** — ninguém entra sozinho. Um admin convida por e-mail ou gera um link de acesso único; sem convite aceito, a conta fica numa tela de espera, sem ver nada.
+
+## Considerações finais
+
+Esses seis conceitos — Ambiente, Fluxo, Versão, Status, Papel/Grupo e Super Admin — aparecem em praticamente todas as outras telas da plataforma. Vale voltar a este artigo sempre que um termo específico (ex.: "grupo de permissão", "reabrir um fluxo") parecer ambíguo em outra página do Guia.
+
+## Etiquetas
+
+#Conceitos #Ambientes #Permissoes #SuperAdmin #ComeceporAqui
+
+## Leia também
+- [[Ambientes]]
+- [[Administração de um ambiente]]
+- [[Super Admin]]
+</script>
+<script type="text/plain" id="wiki-src-conta"># Conta: entrar e criar conta
+
+## Introdução
+
+A porta de entrada da plataforma é sempre a tela de login. Como o Pencil trabalha com um modelo de acesso por convite, criar uma conta não é a mesma coisa que ganhar acesso a um ambiente — entender essa diferença logo de início evita a surpresa de "criei a conta e não vejo nada".
+
+## Desenvolvimento
+
+### Entrar e criar conta
+
+Para entrar, basta informar e-mail e senha e clicar em **Continuar**. Para criar uma conta nova, clique em "Não tem conta? Criar conta" (link abaixo do formulário) para alternar para o cadastro — nome completo, e-mail e senha (mínimo 6 caracteres). O link **Criar conta** no site institucional do Pencil já abre a plataforma direto nesse formulário.
+
+### O que acontece depois do cadastro
+
+A conta nasce **sem nenhum ambiente vinculado**. Se a pessoa já tinha um convite pendente para aquele e-mail, o vínculo é feito automaticamente no cadastro; caso contrário, ela cai numa tela "Aguardando convite" até um admin de algum ambiente convidá-la (veja [[Ambientes]]). Não existe mais a opção de criar um ambiente próprio no ato do cadastro — todo ambiente nasce pela mão de um Super Admin ou por convite de quem já tem acesso.
+
+### Preferências de sessão
+
+O botão de sol/lua no canto da tela alterna entre tema claro e escuro; a escolha fica salva no navegador e vale tanto para o site quanto para a plataforma (veja [[Tema claro e escuro]]).
+
+## Considerações finais
+
+Resumindo: cadastro e acesso a um ambiente são passos separados. Depois de criar a conta, se a tela de espera aparecer, o próximo passo é pedir a um admin do ambiente desejado que envie um convite para o e-mail cadastrado.
+
+## Etiquetas
+
+#Conta #ComeceporAqui #Convites
+
+## Leia também
+- [[Conceitos-chave da plataforma]]
+- [[Ambientes]]
+</script>
+<script type="text/plain" id="wiki-src-inicio"># Início (painel)
+
+## Introdução
+
+O **Início** é a primeira tela depois do login — um resumo do que está acontecendo nos ambientes de que a pessoa participa, pensado para responder rápido "o que mudou desde a última vez que entrei".
+
+## Desenvolvimento
+
+### O que o painel mostra
+
+- **Mudanças recentes** — os últimos fluxos criados ou editados, com atalho direto para abri-los no editor.
+- **O que existe** — contagem de ambientes, fluxos BPMN, fluxos VSM e fluxos alterados nos últimos 7 dias.
+- **Status dos processos** — quantos fluxos estão em edição, em aprovação e publicados.
+
+### Cartões de módulos
+
+Além do resumo de fluxos, o Início reúne indicadores dos módulos de Gestão da Qualidade: um cartão mostra a nota geral média entre todas as áreas de [[5S]] dos ambientes da pessoa, com atalho direto para o módulo — o mesmo padrão vale para outros indicadores agregados que forem sendo adicionados ali.
+
+## Considerações finais
+
+O Início não substitui a navegação pelos módulos — ele é um atalho para o que mudou recentemente. Para o trabalho do dia a dia (abrir um fluxo, lançar uma auditoria, registrar um risco), o caminho normal continua sendo a barra lateral.
+
+## Etiquetas
+
+#Dashboard #ComeceporAqui #Fluxos
+
+## Leia também
+- [[Fluxos]]
+- [[Aprovações]]
+</script>
+<script type="text/plain" id="wiki-src-minha-conta"># Minha conta
+
+## Introdução
+
+Seguindo os princípios da LGPD, a pessoa controla os próprios dados dentro do Pencil. A tela **Minha conta** reúne tudo isso num só lugar: editar dados, trocar senha e, se for o caso, excluir a conta de vez.
+
+## Desenvolvimento
+
+### Onde encontrar e o que dá para editar
+
+O ícone de avatar no topo (ou "Minha conta" no menu lateral) abre o modal de conta. Ali dá para:
+
+- **Editar dados** — nome e e-mail, com o botão **Salvar alterações**.
+- **Alterar senha** — informando a nova senha e a confirmação.
+- **Sair** — o botão no topo desconecta a sessão e volta para a tela de login.
+
+### Excluir a conta
+
+**Excluir minha conta** remove a conta permanentemente — ação irreversível, pedida com confirmação. É importante lembrar que excluir a própria conta não move nem transfere os ambientes em que a pessoa era **Admin**; se ela for a única administradora de algum ambiente, vale reorganizar isso antes de confirmar a exclusão (veja [[Administração de um ambiente]]).
+
+## Considerações finais
+
+Minha conta é sobre dados pessoais — nome, e-mail, senha e a própria existência da conta. Papéis, grupos de permissão e vínculos com ambientes são geridos em outro lugar, por quem administra cada ambiente ou pelo Super Admin da plataforma.
+
+## Etiquetas
+
+#Conta #Permissoes #ComeceporAqui
+
+## Leia também
+- [[Conta: entrar e criar conta]]
+</script>
+<script type="text/plain" id="wiki-src-tema"># Tema claro e escuro
+
+## Introdução
+
+Uma preferência pequena, mas presente em toda tela da plataforma e do site: o Pencil funciona tanto em tema claro quanto escuro, e lembra a escolha da pessoa da próxima vez que ela voltar.
+
+## Desenvolvimento
+
+### Como trocar
+
+O botão de sol/lua, sempre na barra superior, alterna entre os dois temas com um clique — tanto dentro da plataforma (`pencil.html`) quanto no site institucional e no próprio Guia.
+
+### Onde a escolha fica salva
+
+A escolha é gravada no `localStorage` do navegador, então vale por navegador/dispositivo, não por conta — quem troca de computador ou usa uma aba anônima volta a ver o tema padrão até escolher de novo ali.
+
+## Considerações finais
+
+Não há configuração de tema por ambiente ou por conta: é uma preferência puramente local, pensada para conforto visual em qualquer condição de iluminação.
+
+## Etiquetas
+
+#ComeceporAqui #Interface
+
+## Leia também
+- [[Início (painel)]]
+</script>
+<script type="text/plain" id="wiki-src-ambientes"># Ambientes
+
+## Introdução
+
+Um Ambiente é o contêiner que isola os fluxos e os membros de uma área, cliente ou projeto — é a primeira decisão de organização que qualquer instalação do Pencil precisa tomar, porque tudo o que vem depois (fluxos, aprovações, indicadores de qualidade) vive dentro de um ambiente específico.
+
+## Desenvolvimento
+
+### Como chegar e o que a tela mostra
+
+Menu lateral → **Mapeamento de processos** → **Ambientes**. Essa tela lista só os ambientes dos quais a pessoa logada já **participa** (vínculo nominal) — não é uma lista de todos os ambientes da instalação; essa visão completa é exclusiva do [[Super Admin]]. Clicar num card leva direto para a lista de fluxos daquele ambiente.
+
+### Criar, suspender e excluir
+
+Diferente de versões antigas da plataforma, não existe mais autosserviço de "criar meu próprio ambiente". Criar, suspender ou excluir um ambiente é ação exclusiva de **Super Admin**, feita na tela própria dele (veja [[Super Admin]]). Um ambiente suspenso continua existindo (dado preservado), só some do seletor de quem tem vínculo nele, até ser reativado.
+
+### Administração de um ambiente específico
+
+Dentro de um ambiente (na tela de Fluxos), o botão **Administração** — visível para quem é **Admin** daquele ambiente, ou para o Super Admin — dá acesso a Membros, Grupos de permissão e Convites. Esse é o ponto de entrada para gerenciar quem tem acesso e o que cada pessoa pode fazer ali (veja [[Administração de um ambiente]]).
+
+## Considerações finais
+
+Pensar em "qual ambiente" antes de "qual fluxo" evita confusão mais adiante: permissões, indicadores de 5S/Gestão de Risco/Ramp-Up e o histórico de aprovações são sempre por ambiente, nunca globais.
+
+## Etiquetas
+
+#Ambientes #MapeamentoDeProcessos #Administracao #Convites
+
+## Leia também
+- [[Conceitos-chave da plataforma]]
+- [[Administração de um ambiente]]
+- [[Fluxos]]
+</script>
+<script type="text/plain" id="wiki-src-fluxos"># Fluxos
+
+## Introdução
+
+Fluxos são o coração do Pencil: cada um é um diagrama de processo, em notação BPMN 2.0 ou VSM, vivendo dentro de um ambiente. Esta página cobre a tela de listagem — criar, abrir, arquivar e excluir — deixando o próprio editor de diagramas para o artigo seguinte.
+
+## Desenvolvimento
+
+### Como chegar
+
+Menu lateral → **Mapeamento de processos** → **Ambientes** → escolha um ambiente; ou, se já houver um ambiente ativo selecionado, direto por **Mapeamento de processos** → **Fluxogramas**.
+
+### Criar, abrir, arquivar e excluir
+
+- **Criar um fluxo** — clique em "＋ Novo fluxo", dê um nome, escolha a notação (**BPMN** ou **VSM**) e escreva uma descrição do processo; ao confirmar, o editor abre direto.
+- **Abrir um fluxo** — clique no card do fluxo.
+- **Arquivar / restaurar** — dentro do editor, em Ações → Ciclo de Vida → **Arquivar** (exige a permissão **Editar** em Fluxos). Fluxos arquivados somem da lista principal; use **Ver arquivados** para achá-los e o botão "↺" para restaurar.
+- **Excluir um fluxo** — botão "✕" no card ou "Remover" dentro do editor (exige a permissão **Excluir** em Fluxos). Ação irreversível, com confirmação.
+
+### O que cada card mostra
+
+Cada card traz a notação, a versão atual, quando foi atualizado e o status (**Em edição** / **Pedido de aprovação** / **Publicado**). O atalho **Aprovações**, no topo da tela, só aparece para quem tem a permissão **Aprovar** em Fluxos, com um contador de quantos fluxos estão esperando decisão.
+
+## Considerações finais
+
+A tela de Fluxos é sempre relativa a um ambiente — trocar de ambiente no seletor do topo muda toda essa lista. Depois de criar ou abrir um fluxo, o trabalho de desenho acontece no editor (veja [[O editor de diagramas]]).
+
+## Etiquetas
+
+#Fluxos #MapeamentoDeProcessos #Ambientes #Versionamento
+
+## Leia também
+- [[Ambientes]]
+- [[O editor de diagramas]]
+- [[Ações do fluxo (ciclo de vida)]]
+</script>
+<script type="text/plain" id="wiki-src-editor-diagramas"># O editor de diagramas
+
+## Introdução
+
+Abrir um fluxo leva direto ao editor — onde o diagrama de processo é efetivamente desenhado, em notação BPMN 2.0 ou VSM. É a tela onde a maior parte do tempo de trabalho no Pencil acontece, então vale conhecer bem as três áreas que a compõem e os atalhos de interação com o canvas.
+
+## Desenvolvimento
+
+### As três áreas do editor
+
+- **Paleta** (esquerda) — os elementos disponíveis, agrupados por categoria. Muda automaticamente conforme a notação do fluxo (BPMN ou VSM).
+- **Canvas** (centro) — onde o diagrama é desenhado.
+- **Propriedades** (direita) — os campos do elemento ou conexão selecionada.
+
+Para inserir um elemento: arraste da paleta até o canvas, ou clique no item da paleta e depois no canvas no local desejado (segure **Shift** para inserir o mesmo elemento várias vezes seguidas). Clique num elemento para selecioná-lo e editar seus campos em Propriedades (rótulo, executante, descrição — tudo isso alimenta automaticamente o [[Relatório do processo]]); duplo clique já posiciona o cursor no rótulo. Para conectar dois elementos, use o botão **Conectar**, clique na origem e depois no destino; a seta criada aceita um tipo (Sequência, Mensagem ou Associação) e um rótulo/condição em Propriedades. Selecionar e apertar **Delete**/**Backspace** exclui elemento ou conexão; **Esc** cancela uma inserção ou conexão em andamento.
+
+### Paleta BPMN 2.0
+
+- **Eventos de início**: simples, mensagem, timer, condicional, sinal.
+- **Eventos intermediários**: simples, mensagem, timer, escalonamento, link, erro, cancelamento, compensação, sinal, condicional, múltiplo, múltiplo paralelo.
+- **Eventos de fim**: simples, mensagem, erro, escalonamento, cancelamento, compensação, sinal, múltiplo, término.
+- **Gateways**: exclusivo (XOR), paralelo (AND), inclusivo (OR), baseado em evento, evento exclusivo, evento paralelo, complexo.
+- **Atividades**: tarefa, subprocesso, transação, atividade de chamada.
+- **Dados**: objeto de dados, entrada de dados, saída de dados, coleção de dados, armazenamento de dados.
+- **Artefatos**: anotação, grupo.
+- **Piscina (Pool)**: um contêiner com raias (lanes) — no painel de Propriedades dá para nomear cada raia, adicionar novas ("＋ Adicionar raia") e remover raias extras.
+
+### Paleta VSM
+
+- **Processo**: caixa de processo, fornecedor/cliente, caixa de dados (T/C, setup, disponibilidade...), controle de produção, outras informações.
+- **Fluxo de material**: estoque, transporte (caminhão, empilhadeira, carrinho), seta empurrada, produtos acabados/entrega, raia FIFO.
+- **Fluxo de informação**: mensagem eletrônica, informação manual.
+- **Puxada/Kanban**: supermercado, pulmão, operador, retirada, nivelamento de carga (heijunka), posto Kanban.
+- **Melhoria**: explosão kaizen e afins.
+
+### Zoom, navegação e atalhos
+
+| Ação | Como fazer |
+|---|---|
+| Inserir elemento | Clicar na paleta → clicar no canvas, ou arrastar da paleta para o canvas |
+| Inserir vários seguidos | Segurar **Shift** ao clicar no canvas |
+| Mover elemento | Arrastar o elemento selecionado |
+| Editar rótulo rápido | Duplo clique no elemento |
+| Conectar dois elementos | Botão **Conectar** → clicar na origem → clicar no destino |
+| Excluir seleção | Botão **Excluir** no painel de Propriedades, ou tecla **Delete**/**Backspace** |
+| Cancelar inserção/conexão em andamento | Tecla **Esc** |
+| Zoom | Roda do mouse sobre o canvas |
+| Mover a visão (pan) | Clicar e arrastar o fundo vazio do canvas |
+| Enquadrar tudo na tela | Botão **Ajustar** na barra de zoom |
+
+## Considerações finais
+
+O editor é a mesma experiência para BPMN e VSM — só a paleta muda. Depois de desenhar, o próximo passo natural é rodar uma **Validação** antes de enviar o fluxo para aprovação (veja [[Validação do fluxo]]).
+
+## Etiquetas
+
+#Editor #BPMN #VSM #Fluxos #MapeamentoDeProcessos
+
+## Leia também
+- [[Fluxos]]
+- [[Validação do fluxo]]
+- [[Importar e exportar arquivos]]
+</script>
+<script type="text/plain" id="wiki-src-acoes-fluxo"># Ações do fluxo (ciclo de vida)
+
+## Introdução
+
+Além de desenhar, todo fluxo passa por um conjunto de ações que controlam seu ciclo de vida — enviar para aprovação, criar uma nova versão, clonar, comparar. Todas ficam reunidas num único painel dentro do editor, o que torna esse artigo o ponto de partida para entender como um fluxo avança de rascunho a publicado.
+
+## Desenvolvimento
+
+### Onde encontrar
+
+Dentro do editor, o botão **Ações** na barra de ferramentas abre um painel com dois grupos: **Ciclo de Vida** e **Importar/Exportar**.
+
+### Ciclo de Vida
+
+- **Enviar para aprovação** — só aparece com o fluxo em rascunho, para quem tem a permissão **Editar** em Fluxos. Roda a validação antes; havendo erros, é preciso corrigi-los primeiro (veja [[Validação do fluxo]]). Depois de enviado, o fluxo fica bloqueado para edição até alguém com permissão de aprovar decidir.
+- **Reabrir para edição** — exige a permissão **Aprovar** em Fluxos, só em fluxos publicados. Volta o fluxo para rascunho (ele deixa de estar disponível para gerar relatório até ser aprovado de novo).
+- **Criar Nova Versão** — exige **Editar** em Fluxos. Congela o estado atual como a versão vigente no histórico e passa a editar na próxima versão (ex.: v2 → continua editando, mas agora gerando a v3).
+- **Clonar** — exige **Criar** em Fluxos. Cria uma cópia completa do fluxo (novo fluxo, mesmo conteúdo) e já abre a cópia no editor.
+- **Comparar** — veja [[Comparar versões]].
+- **Validar** — veja [[Validação do fluxo]].
+- **Arquivar** — exige **Editar** em Fluxos (veja [[Fluxos]]).
+- **Remover** — exige **Excluir** em Fluxos. Exclui o fluxo definitivamente.
+
+### Importar/Exportar
+
+Veja [[Importar e exportar arquivos]].
+
+## Considerações finais
+
+Cada ação de ciclo de vida está atrelada a uma permissão específica (Editar, Aprovar, Criar ou Excluir em Fluxos) — se um botão não aparece para alguém, o primeiro lugar a checar é o grupo de permissão dessa pessoa naquele ambiente (veja [[Administração de um ambiente]]).
+
+## Etiquetas
+
+#Fluxos #Versionamento #Aprovacoes #MapeamentoDeProcessos
+
+## Leia também
+- [[Validação do fluxo]]
+- [[Comparar versões]]
+- [[Aprovações]]
+</script>
+<script type="text/plain" id="wiki-src-validacao-fluxo"># Validação do fluxo
+
+## Introdução
+
+Antes de um fluxo seguir para aprovação, ele precisa passar por uma checagem estrutural automática — a Validação. Ela existe para pegar problemas óbvios de modelagem (fluxo sem início, elemento solto) antes que cheguem à mesa de quem aprova.
+
+## Desenvolvimento
+
+### Como rodar
+
+O botão **Validar** (dentro de Ações) roda a checagem e mostra o resultado na hora. A mesma validação roda automaticamente ao clicar em **Enviar para aprovação** — havendo erros, o envio é bloqueado até que sejam corrigidos (veja [[Ações do fluxo (ciclo de vida)]]).
+
+### Erros x avisos
+
+| Tipo | Bloqueia o envio? | Exemplos |
+|---|---|---|
+| Erro | Sim | Fluxo vazio, sem nenhum elemento; nenhum evento de início; nenhum evento de fim; elemento sem nenhuma conexão de entrada ou saída; conexão apontando para um elemento que não existe mais. |
+| Aviso | Não, mas vale corrigir | Gateway com uma única conexão (gateways normalmente separam ou reúnem 2 ou mais caminhos); elemento sem rótulo preenchido. |
+
+## Considerações finais
+
+Validação não substitui revisão de conteúdo — ela só garante que o diagrama está estruturalmente completo (tem início, fim, e nada desconectado). A revisão de mérito do processo continua sendo papel de quem aprova (veja [[Aprovações]]).
+
+## Etiquetas
+
+#Fluxos #Validacao #BPMN #Aprovacoes
+
+## Leia também
+- [[Ações do fluxo (ciclo de vida)]]
+- [[Aprovações]]
+</script>
+<script type="text/plain" id="wiki-src-aprovacoes"># Aprovações
+
+## Introdução
+
+Publicar um fluxo não é um clique único de quem o desenhou — passa por uma etapa de revisão, para garantir que a versão oficial de um processo tenha sido conferida por alguém com essa responsabilidade no ambiente.
+
+## Desenvolvimento
+
+### Onde encontrar
+
+Tela de Fluxos → botão **Aprovações**, visível só para quem tem a permissão **Aprovar** em Fluxos naquele ambiente, com um contador de quantos fluxos estão esperando decisão.
+
+### As três ações para cada fluxo pendente
+
+- **Ver fluxo** — abre o editor (somente leitura, já que está bloqueado) para conferir o diagrama.
+- **Aprovar** — publica o fluxo: ele passa a ser a versão oficial e vigente do ambiente.
+- **Reprovar** — abre um campo opcional para escrever o motivo (fica registrado e volta para o autor); o fluxo retorna ao status de rascunho para ser ajustado.
+
+## Considerações finais
+
+Um fluxo só chega à fila de Aprovações depois de passar pela [[Validação do fluxo]] e ser enviado via [[Ações do fluxo (ciclo de vida)]]. Depois de aprovado, o fluxo publicado libera o botão de [[Relatório do processo]].
+
+## Etiquetas
+
+#Aprovacoes #Fluxos #Versionamento #Permissoes
+
+## Leia também
+- [[Ações do fluxo (ciclo de vida)]]
+- [[Validação do fluxo]]
+- [[Relatório do processo]]
+</script>
+<script type="text/plain" id="wiki-src-comparar-versoes"># Comparar versões
+
+## Introdução
+
+Quando um fluxo já passou por mais de uma versão, é útil enxergar exatamente o que mudou de uma revisão para outra sem precisar abrir os dois diagramas lado a lado de memória. É para isso que existe o comparador de versões.
+
+## Desenvolvimento
+
+### Como comparar
+
+Dentro do editor, Ações → **Comparar**:
+
+1. Escolha a **Versão A** e a **Versão B** (pode incluir a versão atual em edição).
+2. Clique em **Comparar**.
+3. O resultado mostra quantos elementos foram adicionados, removidos e alterados, e a diferença no número de conexões, com a lista dos elementos que entraram e saíram.
+
+### Pré-requisito
+
+Só há versões para comparar depois de usar **Criar Nova Versão** ao menos uma vez (veja [[Ações do fluxo (ciclo de vida)]]) — um fluxo que nunca avançou de versão não tem histórico para comparar.
+
+## Considerações finais
+
+Comparar versões é sobretudo uma ferramenta de auditoria e rastreabilidade — útil antes de aprovar uma revisão de um processo já publicado, para confirmar exatamente o que mudou.
+
+## Etiquetas
+
+#Versionamento #Fluxos #MapeamentoDeProcessos
+
+## Leia também
+- [[Ações do fluxo (ciclo de vida)]]
+- [[Fluxos]]
+</script>
+<script type="text/plain" id="wiki-src-importar-exportar"># Importar e exportar arquivos
+
+## Introdução
+
+O Pencil não é uma ilha: fluxos BPMN podem entrar e sair em formato padrão de mercado, e fluxos VSM têm seu próprio formato de intercâmbio — o que permite levar um diagrama para outra ferramenta, receber um `.bpmn` de fora, ou simplesmente guardar um backup local de um fluxo.
+
+## Desenvolvimento
+
+### Pela tela de Fluxos
+
+Na tela **Fluxos** de um ambiente, o card "Importar arquivo" aceita `.bpmn`/`.xml` (BPMN 2.0 real, interoperável com outras ferramentas) ou `.vsm` (formato próprio do Pencil, um JSON com os nós/arestas do mapa VSM) — cria um fluxo novo já vinculado àquele ambiente e abre direto no editor.
+
+### Dentro do editor
+
+Ações → Importar/Exportar tem o par equivalente por fluxo já aberto:
+
+- **Exportar BPMN/VSM** — baixa o diagrama atual no formato correspondente à notação do fluxo, pronto para abrir em outra ferramenta (BPMN) ou reimportar depois (VSM).
+- **Importar BPMN/VSM** — escolha um arquivo do computador. **Atenção**: isso substitui todo o conteúdo atual do canvas pelo conteúdo importado (pede confirmação antes). Depois de importar, revise o diagrama e clique em **Salvar**.
+
+Os botões mudam de rótulo automaticamente conforme a notação do fluxo — "Exportar/Importar BPMN" para fluxos BPMN, "Exportar/Importar VSM" para fluxos VSM.
+
+## Considerações finais
+
+Importar sempre substitui, nunca mescla — vale exportar uma cópia de segurança antes de importar por cima de um fluxo que já tenha conteúdo relevante.
+
+## Etiquetas
+
+#Importacao #BPMN #VSM #Fluxos
+
+## Leia também
+- [[O editor de diagramas]]
+- [[Ações do fluxo (ciclo de vida)]]
+</script>
+<script type="text/plain" id="wiki-src-relatorio-processo"># Relatório do processo
+
+## Introdução
+
+Um fluxo desenhado no editor é ótimo para trabalhar, mas nem sempre é o formato certo para compartilhar com quem não usa a plataforma no dia a dia. O Relatório do processo transforma um fluxo publicado num documento pronto para impressão ou PDF.
+
+## Desenvolvimento
+
+### Como gerar
+
+Barra de ferramentas do editor → **Gerar relatório**. Só fica disponível quando o fluxo está **Publicado** (veja [[Aprovações]]) — um fluxo em rascunho ou reaberto para edição não tem relatório disponível até ser aprovado de novo.
+
+### O que o relatório contém
+
+O relatório é gerado como um documento em folhas, com:
+
+1. Capa (nome do processo e versão).
+2. Resumo (notação, versão, autor, ambiente, datas de criação e última atualização, descrição).
+3. O diagrama completo.
+4. Uma ficha por tarefa/evento, com executante e descrição.
+5. Um resumo por executante (quantas etapas cada pessoa/área é responsável).
+
+Se o fluxo tiver um [[Cubo de Decisão]] vinculado com a opção "Incluir este cubo no relatório do processo" marcada, uma seção extra com Ishikawa/5W2H/Matriz de Eisenhower aparece automaticamente no documento.
+
+### Navegação e exportação
+
+No topo do relatório: **Voltar ao editor** (fecha o relatório) e **Imprimir / salvar PDF** (abre o diálogo de impressão do navegador — escolher "Salvar como PDF" gera o arquivo).
+
+## Considerações finais
+
+O relatório é sempre derivado do conteúdo já preenchido no editor (rótulos, executantes, descrições) — não existe campo exclusivo do relatório para preencher à parte. Capriche nas Propriedades de cada elemento no editor e o relatório sai completo sem esforço extra.
+
+## Etiquetas
+
+#Relatorio #Fluxos #Aprovacoes #MapeamentoDeProcessos
+
+## Leia também
+- [[Aprovações]]
+- [[Cubo de Decisão]]
+- [[Solicitações]]
+</script>
+<script type="text/plain" id="wiki-src-cubo-decisao"># Cubo de Decisão
+
+## Introdução
+
+Nem toda decisão importante sobre um processo cabe dentro do próprio diagrama. O Cubo de Decisão é uma ferramenta de análise vinculada a um fluxo já existente, que reúne três metodologias clássicas de tomada de decisão — Ishikawa, 5W2H e Matriz de Eisenhower — num só lugar, sem obrigar a escolher uma só.
+
+## Desenvolvimento
+
+### Onde encontrar e como criar
+
+A sidebar tem um item fixo **Cubo de Decisão**, por ambiente — escolha o ambiente no seletor do topo primeiro. A tela lista os cubos já criados e tem um card "Novo Cubo de Decisão", que pede o **processo vinculado** (um fluxo já existente do ambiente) e uma descrição do que precisa ser decidido.
+
+### As três metodologias
+
+Dentro de um cubo, cada metodologia fica numa aba própria, sempre visível e preenchível:
+
+- **Ishikawa (espinha de peixe)** — liste as causas possíveis em cada categoria (uma por linha): Método, Máquina, Mão de obra, Material, Meio Ambiente, Medida.
+- **5W2H** — sete campos: O quê, Por quê, Onde, Quando, Quem, Como, Quanto custa.
+- **Matriz de Eisenhower** — quatro quadrantes por urgência/importância: "Urgente + Importante" → Fazer agora; "Importante, não urgente" → Planejar; "Urgente, não importante" → Delegar; "Nem urgente, nem importante" → Eliminar.
+
+### Incluir no relatório do processo
+
+No rodapé de cada cubo, a caixa **"Incluir este cubo no relatório do processo"** decide se aquele cubo aparece como uma seção extra no PDF do fluxo vinculado (veja [[Relatório do processo]]). Sem marcar, o cubo fica só como registro interno, nunca aparece no relatório.
+
+## Considerações finais
+
+O Cubo de Decisão não substitui o desenho do processo — ele documenta o raciocínio por trás de uma decisão tomada sobre aquele processo, e pode virar parte formal da documentação publicada se for marcado para entrar no relatório.
+
+## Etiquetas
+
+#CuboDeDecisao #MapeamentoDeProcessos #Fluxos #Relatorio
+
+## Leia também
+- [[Fluxos]]
+- [[Relatório do processo]]
+</script>
+<script type="text/plain" id="wiki-src-solicitacoes"># Solicitações
+
+## Introdução
+
+Nem toda pessoa que precisa consultar ou pedir um ajuste num processo tem permissão para editar fluxos. Solicitações é o canal formal, dentro do próprio ambiente, para consultar a documentação publicada, ver responsabilidades por etapa e pedir ajustes sem precisar de acesso de edição.
+
+## Desenvolvimento
+
+### Onde encontrar
+
+Dentro de um ambiente, a partir da tela de Fluxos, o menu **Solicitações** reúne até cinco abas, dependendo da permissão da pessoa.
+
+### Documentação e Responsabilidades
+
+- **Documentação** — reaproveita os fluxos já **publicados** do ambiente numa lista com atalho "Ver relatório" — não cria nenhum motor de relatório novo, só reagrupa os mesmos dados de [[Relatório do processo]].
+- **Responsabilidades** — lista, por fluxo, quantas etapas cada executante preenchido no diagrama é responsável, ajudando a enxergar rapidamente quem responde por qual parte do processo.
+
+### Pedir e gerenciar ajustes
+
+Qualquer membro do ambiente — inclusive quem é somente leitura — pode abrir um pedido de ajuste vinculado a um fluxo, em **Nova Solicitação**, e acompanhar o status em **Minhas Solicitações**. Só quem tem a permissão de **Gerenciar** em Solicitações vê a aba **Gerenciar Solicitações**, com a fila completa e a possibilidade de responder e mudar o status de cada pedido.
+
+## Considerações finais
+
+Solicitações é o ponto de encontro entre quem consome a documentação (lê, entende responsabilidades, pede ajuste) e quem mantém os fluxos — sem exigir que todo mundo tenha acesso de edição ao editor de diagramas.
+
+## Etiquetas
+
+#Solicitacoes #MapeamentoDeProcessos #Fluxos #Relatorio
+
+## Leia também
+- [[Fluxos]]
+- [[Relatório do processo]]
+- [[Administração de um ambiente]]
+</script>
+<script type="text/plain" id="wiki-src-5s"># 5S
+
+## Introdução
+
+5S é o programa de auditoria dos cinco sensos — Seiri, Seiton, Seiso, Seiketsu, Shitsuke — aplicado a áreas ou setores de um ambiente, com histórico e dashboard de evolução. Dentro do Pencil, esse módulo transforma o que normalmente vive em planilhas soltas num registro comparável ao longo do tempo.
+
+## Desenvolvimento
+
+### Configurar áreas
+
+Menu lateral → **Gestão da qualidade** → **5S**. Na aba **Configurar**, cadastre as áreas/setores que serão auditadas — nome, descrição, meta (nota geral, em %) e, opcionalmente, código da área, código da unidade, unidade, cidade, estado e região/grupo, para identificar em qual planta física fica cada área. As auditorias seguintes são lançadas sobre essa mesma área, o que permite ver o histórico e a tendência ao longo do tempo.
+
+### Lançar uma auditoria
+
+Em **Nova Auditoria**, escolha a área e, para cada item do checklist (separado pelos 5 sensos), responda **Conforme**, **Não conforme** ou **Não se aplica** (N/A não conta nem a favor nem contra a nota) — cada item aceita um comentário próprio. Além disso: data da auditoria, auditor, **Plano de Ação**, **Comentários Finais** e **Coordenadas** (um botão captura a localização do navegador no início e no fim, se o usuário permitir). A nota de cada senso é a % ponderada (por peso do item) de respostas Conforme entre os itens aplicáveis; a nota geral da auditoria é a média dos 5 sensos.
+
+**Agendar auditoria** reserva uma data futura para uma área, sem respostas ainda — ela aparece destacada no topo da aba como "Agendada"; o botão **Preencher agora** completa essa mesma entrada em vez de criar uma duplicada.
+
+### Acompanhar no Dashboard
+
+Escolha a área no seletor para ver a nota geral atual, a variação em relação à auditoria anterior, quantas auditorias já foram feitas e os sensos mais forte/mais fraco, além de três gráficos: os 5 sensos da auditoria mais recente (radar), a nota geral ao longo do tempo (linha, com a meta marcada) e o comparativo por senso entre a auditoria atual e a anterior (barras).
+
+## Considerações finais
+
+Excluir uma área apaga também todo o histórico de auditorias dela — ação que exige a permissão **Excluir** em 5S (normalmente reservada ao admin do ambiente) e pede confirmação. A tela de [[Início (painel)]] mostra um card com a nota geral média entre todas as áreas de 5S dos ambientes do usuário, com atalho direto para o módulo.
+
+## Etiquetas
+
+#CincoS #GestaoDaQualidade #Dashboard #Ambientes
+
+## Leia também
+- [[Gestão de Risco]]
+- [[Ramp-Up]]
+- [[Ambientes]]
+</script>
+<script type="text/plain" id="wiki-src-gestao-risco"># Gestão de Risco
+
+## Introdução
+
+Todo processo carrega riscos — a pergunta é se eles estão registrados e priorizados, ou só na cabeça de quem acompanha a operação. O módulo de Gestão de Risco dá um registro estruturado por ambiente, avaliado numa matriz clássica de Probabilidade × Impacto.
+
+## Desenvolvimento
+
+### Registrar um risco
+
+Menu lateral → **Gestão da qualidade** → **Gestão de Risco** → aba **Registro de Riscos**. Cada risco tem título, descrição, categoria, responsável, plano de ação, status (Aberto, Em tratamento, Mitigado, Encerrado) e uma probabilidade e impacto de 1 a 5 cada. Um filtro por status ajuda a focar nos riscos ainda em aberto. Criar exige a permissão **Criar** em Gestão de Risco; editar, **Editar**; excluir, **Excluir** (normalmente reservada ao admin do ambiente).
+
+### Como a nota e o nível são calculados
+
+A nota do risco é probabilidade × impacto (1 a 25), que define o nível:
+
+| Nível | Nota | O que significa |
+|---|---|---|
+| Baixo | 1-4 | Risco aceitável, monitorar periodicamente. |
+| Médio | 5-9 | Definir plano de ação e acompanhar. |
+| Alto | 10-14 | Requer ação e prazo definidos. |
+| Crítico | 15-25 | Prioridade máxima, ação imediata. |
+
+### Acompanhar no Dashboard
+
+A aba **Dashboard** mostra quantos riscos existem no total, por nível e quantos estão abertos/em tratamento, a matriz 5×5 (cada célula colorida pelo nível, com a contagem de riscos que caem ali), um gráfico de riscos por nível e a lista dos 5 riscos com maior nota.
+
+## Considerações finais
+
+A matriz 5×5 é a visão mais rápida de onde estão os riscos mais urgentes — vale revisá-la periodicamente, não só no momento de cadastrar um risco novo, já que planos de ação e status mudam ao longo do tempo.
+
+## Etiquetas
+
+#GestaoDeRisco #GestaoDaQualidade #Dashboard #Ambientes
+
+## Leia também
+- [[5S]]
+- [[Ramp-Up]]
+- [[Ambientes]]
+</script>
+<script type="text/plain" id="wiki-src-ramp-up"># Ramp-Up
+
+## Introdução
+
+Toda linha de produção nova, ou reiniciada após uma parada longa, tem uma curva de subida até atingir a meta plena — e essa curva costuma ficar só na cabeça de quem acompanha, sem registro formal. O módulo Ramp-Up planeja essa curva, registra o realizado dia a dia e mostra o gap contra a meta, por linha.
+
+## Desenvolvimento
+
+### Duas formas de criar um Ramp-Up
+
+Na aba **Configurar**, um novo Ramp-Up pode ser calculado de dois jeitos:
+
+- **Por produção do dia 1** — você já sabe a meta diária (100%) e quanto a linha entrega no primeiro dia. Use quando o processo já é conhecido.
+- **Por meta mensal (automático)** — você só sabe quanto precisa entregar no mês e em quantos dias quer ramplar; o app calcula sozinho a meta diária e a produção do dia 1 necessárias para fechar pelo menos 90% da meta mensal.
+
+### Tipos de curva
+
+| Curva | Comportamento |
+|---|---|
+| Linear | Crescimento constante, dia após dia. |
+| S-Curve | Devagar no início, acelera no meio, estabiliza no fim. |
+| Exponencial | Devagar no início, ganha ritmo progressivamente. |
+| Escada | Saltos em degraus — bom para etapas de treinamento. |
+
+### Registrar o dia a dia e ler o status
+
+Na aba **Entrada Diária**, registre todo dia o quanto foi realizado em cada linha, numa tabela editável com **Salvar tudo**. A borda colorida à esquerda dos cards e das linhas da tabela segue sempre a mesma lógica de indicador andon, baseada no último dia registrado:
+
+- **No plano** — realizado igual ou acima do planejado do dia.
+- **Atenção** — levemente abaixo do plano (até 50 peças de diferença).
+- **Crítico** — bem abaixo do plano, vale investigar a causa.
+
+A aba **Dashboard** reúne KPIs, um insight automático e três gráficos do ramp-up selecionado.
+
+### Exportar
+
+CSV e Excel salvam a configuração inteira (meta, curva, dias, dia 1...) junto com os dados diários — útil como backup ou para reimportar depois. O PDF traz um resumo com KPIs, gráficos e a tabela de dias, pronto para compartilhar com quem não usa a plataforma.
+
+## Considerações finais
+
+Ramp-Up funciona melhor quando a Entrada Diária vira rotina — um indicador que só é atualizado esporadicamente perde a força de "andon" que o torna útil para reagir a desvios cedo.
+
+## Etiquetas
+
+#RampUp #GestaoDaQualidade #Dashboard #Ambientes
+
+## Leia também
+- [[5S]]
+- [[Gestão de Risco]]
+- [[Ambientes]]
+</script>
+<script type="text/plain" id="wiki-src-administracao-ambiente"># Administração de um ambiente
+
+## Introdução
+
+Cada ambiente administra a si mesmo — quem tem acesso, o que cada membro pode fazer e como novas pessoas entram. Esse conjunto de decisões fica reunido na tela de Administração, exclusiva de quem é Admin daquele ambiente específico (ou do Super Admin, que enxerga a Administração de qualquer ambiente em que entrar).
+
+## Desenvolvimento
+
+### Onde encontrar
+
+Menu lateral → **Administração** (só aparece com um ambiente ativo selecionado, e só para quem é **Admin** daquele ambiente ou Super Admin) — também acessível pelo botão **Administração** dentro da tela de Fluxos.
+
+### Membros
+
+Lista quem participa do ambiente ativo: nome, e-mail, papel (**Admin**/**Membro**, trocável por um seletor), status (ativo/suspenso) e um botão **Remover**. O papel vale só **neste** ambiente — a mesma pessoa pode ser admin aqui e membro comum em outro. Sempre precisa sobrar pelo menos um admin ativo: tentar remover ou rebaixar o último admin dá erro.
+
+### Grupos de permissão
+
+Definem, ação por ação, o que um **membro comum** pode fazer **neste ambiente**: uma matriz com um recurso por linha (Fluxos, Cubo de Decisão, Ramp-Up, 5S, Gestão de Risco, Solicitações) e uma coluna por ação (Ver, Criar, Editar, Aprovar, Gerenciar, Excluir — cada recurso só mostra as ações que fazem sentido para ele). Quem é **Admin** do ambiente não precisa de grupo nenhum — já tem acesso total ali; grupos só afetam membros comuns. Um grupo só vale **neste** ambiente — a mesma pessoa pode estar num grupo com acesso amplo aqui e num grupo restrito em outro, mesmo com o mesmo nome de grupo.
+
+### Convites
+
+- **Convidar por e-mail** — informe o e-mail e o papel (Admin ou Membro); se a pessoa já tem conta, o vínculo é criado na hora, senão fica um convite "Pendente" até ela se cadastrar com esse e-mail.
+- **Link de convite** — alternativa de acesso único, válida por 2 horas; quem abre o link entra como Membro, sem precisar de convite nominal por e-mail.
+
+A lista mostra todo convite já enviado (pendente/aceito/revogado); convites pendentes podem ser **revogados**.
+
+## Considerações finais
+
+Tudo nesta tela é isolado por ambiente — trocar de ambiente ativo troca completamente quem aparece em Membros, quais grupos existem e quais convites estão pendentes. Para uma visão que atravesse todos os ambientes da instalação, o caminho é o painel de [[Super Admin]].
+
+## Etiquetas
+
+#Administracao #Permissoes #Ambientes #Convites
+
+## Leia também
+- [[Ambientes]]
+- [[Super Admin]]
+- [[Conceitos-chave da plataforma]]
+</script>
+<script type="text/plain" id="wiki-src-super-admin"># Super Admin
+
+## Introdução
+
+Alguém precisa enxergar a instalação inteira do Pencil — todos os ambientes, todas as contas — sem depender de ser convidado para cada um. Esse é o papel de Super Admin: um acesso de plataforma, fora do modelo de ambientes, reservado a quem administra a instalação como um todo.
+
+## Desenvolvimento
+
+### Onde encontrar
+
+Menu lateral → **Super Admin** — item que só aparece para quem já é Super Admin da plataforma, papel concedido por outro Super Admin.
+
+### Ambientes
+
+Lista **todos** os ambientes da plataforma, inclusive suspensos e onde o Super Admin não tem vínculo nominal nenhum.
+
+- **＋ Criar ambiente** — nome, descrição e **quem vai ser o admin**; é a única forma de criar um ambiente (não existe mais "＋ Novo ambiente" self-service para usuário comum, veja [[Ambientes]]).
+- **Entrar** — acessa o ambiente com acesso total, mesmo sem ser membro nominal dele.
+- **Suspender/Reativar** — um ambiente suspenso some do seletor de quem tem vínculo nele, mas continua existindo (dado preservado) até ser reativado.
+
+### Usuários
+
+Lista **toda** conta da plataforma (mesmo quem não tem nenhum ambiente vinculado ainda), com quantos ambientes cada um participa, último acesso e status.
+
+- **＋ Novo usuário** — cria uma conta já ativa, sem nenhum vínculo; convide-a para um ambiente depois (aba Convites, dentro de [[Administração de um ambiente]]).
+- **Promover/Remover Super Admin** — dá ou tira o papel de Super Admin de alguém.
+- **Desativar/Reativar** — bloqueia ou libera o acesso de uma pessoa sem apagar o histórico do que ela criou.
+
+## Considerações finais
+
+Super Admin é um papel de exceção, pensado para quem administra a instalação inteira — o dia a dia de gestão de um ambiente específico (membros, grupos, convites) continua sendo responsabilidade do Admin daquele ambiente, não do Super Admin.
+
+## Etiquetas
+
+#SuperAdmin #Administracao #Ambientes #Permissoes
+
+## Leia também
+- [[Administração de um ambiente]]
+- [[Conceitos-chave da plataforma]]
+</script>
+<script type="text/plain" id="wiki-src-notificacoes"># Notificações
+
+## Introdução
+
+Fluxos mudam de status o tempo todo — enviados para aprovação, aprovados, reprovados — e nem sempre quem precisa saber está olhando a tela naquele momento. O sino de notificações avisa as pessoas certas quando algo relevante acontece num fluxo ou ambiente delas.
+
+## Desenvolvimento
+
+### Onde encontrar
+
+O sino aparece na barra superior, ao lado do botão de tema, em qualquer tela logada. Um número vermelho no canto mostra quantas notificações estão não lidas; clicar abre a lista, buscando as mais recentes na hora.
+
+### O que gera uma notificação
+
+- **Fluxo enviado para aprovação** — notifica o(s) **Admin(s)** do ambiente.
+- **Fluxo aprovado ou reprovado** — notifica quem **criou** o fluxo.
+- **Novo membro entra no ambiente** — notifica o(s) **Admin(s)** do ambiente.
+
+### Interagir com as notificações
+
+Clicar numa notificação marca ela como lida e leva direto para a tela relevante (Aprovações, o editor do fluxo, ou a lista de Fluxos do ambiente). "Marcar tudo como lido" limpa a lista de uma vez. Sem notificações, a lista mostra "Sem notificações por enquanto."
+
+## Considerações finais
+
+O sino não atualiza em tempo real por WebSocket — a lista é buscada a cada 30 segundos enquanto a aba está aberta, além de já buscar assim que a pessoa loga. Para decisões urgentes (como uma aprovação pendente), ainda vale checar a tela de [[Aprovações]] diretamente.
+
+## Etiquetas
+
+#Notificacoes #Fluxos #Aprovacoes #Ambientes
+
+## Leia também
+- [[Aprovações]]
+- [[Fluxos]]
+</script>
+
+<script>
+function themeIcon(){
+  const isLight = document.documentElement.getAttribute('data-theme')==='light';
+  const btn = document.getElementById('themeBtn');
+  btn.innerHTML = isLight
+    ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>'
+    : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>';
+  btn.title = isLight ? 'Mudar para o modo escuro' : 'Mudar para o modo claro';
+}
+function toggleTheme(){
+  const next = document.documentElement.getAttribute('data-theme')==='light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  try{ localStorage.setItem('pencil_theme', next); }catch(e){}
+  themeIcon();
+}
+themeIcon();
+
+/* ---------- estrutura da wiki: grupos e ordem dos artigos ---------- */
+const ARTICLE_ORDER = [
+  {slug:'conceitos-chave', group:'Comece por aqui'},
+  {slug:'conta', group:'Comece por aqui'},
+  {slug:'inicio', group:'Comece por aqui'},
+  {slug:'minha-conta', group:'Comece por aqui'},
+  {slug:'tema', group:'Comece por aqui'},
+  {slug:'ambientes', group:'Mapeamento de processos'},
+  {slug:'fluxos', group:'Mapeamento de processos'},
+  {slug:'editor-diagramas', group:'Mapeamento de processos'},
+  {slug:'acoes-fluxo', group:'Mapeamento de processos'},
+  {slug:'validacao-fluxo', group:'Mapeamento de processos'},
+  {slug:'aprovacoes', group:'Mapeamento de processos'},
+  {slug:'comparar-versoes', group:'Mapeamento de processos'},
+  {slug:'importar-exportar', group:'Mapeamento de processos'},
+  {slug:'relatorio-processo', group:'Mapeamento de processos'},
+  {slug:'cubo-decisao', group:'Mapeamento de processos'},
+  {slug:'solicitacoes', group:'Mapeamento de processos'},
+  {slug:'5s', group:'Gestão da qualidade'},
+  {slug:'gestao-risco', group:'Gestão da qualidade'},
+  {slug:'ramp-up', group:'Gestão da qualidade'},
+  {slug:'administracao-ambiente', group:'Administração'},
+  {slug:'super-admin', group:'Administração'},
+  {slug:'notificacoes', group:'Administração'},
+];
+const DEFAULT_SLUG = 'conceitos-chave';
+const WIKI_RAW = {};
+const WIKI_ARTICLES = {};
+let TITLE_TO_SLUG = {};
+let TAG_TO_SLUGS = {};
+
+/* ---------- conversor markdown → html (subconjunto usado nos artigos) ---------- */
+function escapeHtml(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function slugify(text){
+  return text.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu,'').trim().replace(/\s+/g,'-');
+}
+function inline(text){
+  let s = escapeHtml(text);
+  s = s.replace(/`([^`]+)`/g, (m,c)=>'<code>'+c+'</code>');
+  s = s.replace(/\[\[([^\]]+)\]\]/g, (m,title)=>{
+    const t = title.trim();
+    const slug = TITLE_TO_SLUG[t];
+    return slug
+      ? '<a href="#/artigo/'+slug+'" class="wikilink">'+t+'</a>'
+      : '<span class="wikilink wikilink-missing" title="Artigo não encontrado">'+t+'</span>';
+  });
+  s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m,t,u)=>{
+    const safe = /^(#|https?:\/\/|\.{0,2}\/|[\w.-]+\.(?:html|md)(?:#.*)?$)/i.test(u) ? u : '#';
+    return '<a href="'+safe+'">'+t+'</a>';
+  });
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  return s;
+}
+function splitTableRow(line){
+  let l = line.trim();
+  if(l.startsWith('|')) l = l.slice(1);
+  if(l.endsWith('|')) l = l.slice(0,-1);
+  return l.split('|').map(c=>c.trim());
+}
+const TABLE_SEP_RE = /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/;
+const LIST_RE = /^(\s*)([-*]|\d+\.)\s+(.*)$/;
+const TAGLINE_RE = /^(\s*#[A-Za-z0-9]+\s*)+$/;
+function buildList(items, idx, indent){
+  const tag = items[idx.i].ordered ? 'ol' : 'ul';
+  let html = '<'+tag+'>';
+  while(idx.i < items.length && items[idx.i].indent === indent){
+    const it = items[idx.i]; idx.i++;
+    let li = inline(it.text);
+    if(idx.i < items.length && items[idx.i].indent > indent){
+      li += buildList(items, idx, items[idx.i].indent);
+    }
+    html += '<li>'+li+'</li>';
+  }
+  html += '</'+tag+'>';
+  return html;
+}
+function mdToHtml(md){
+  const lines = md.replace(/\r\n/g,'\n').split('\n');
+  const out = []; let i = 0; const n = lines.length;
+  const isBlank = l => /^\s*$/.test(l);
+  while(i < n){
+    const line = lines[i];
+    if(isBlank(line)){ i++; continue; }
+    if(TAGLINE_RE.test(line)){
+      const tags = [...line.matchAll(/#([A-Za-z0-9]+)/g)].map(x=>x[1]);
+      out.push('<div class="tagline">'+tags.map(t=>'<a class="chip" href="#/tag/'+encodeURIComponent(t)+'">#'+t+'</a>').join('')+'</div>');
+      i++; continue;
+    }
+    if(/^```/.test(line)){
+      const buf = []; i++;
+      while(i<n && !/^```/.test(lines[i])){ buf.push(lines[i]); i++; }
+      i++;
+      out.push('<pre><code>'+escapeHtml(buf.join('\n'))+'</code></pre>');
+      continue;
+    }
+    if(/^-{3,}\s*$/.test(line)){ out.push('<hr>'); i++; continue; }
+    const hm = line.match(/^(#{1,6})\s+(.*)$/);
+    if(hm){
+      const level = hm[1].length, text = hm[2].trim();
+      out.push('<h'+level+' id="'+slugify(text)+'">'+inline(text)+'</h'+level+'>');
+      i++; continue;
+    }
+    if(/^>/.test(line)){
+      const buf = [];
+      while(i<n && /^>/.test(lines[i])){ buf.push(lines[i].replace(/^>\s?/,'')); i++; }
+      const paras = buf.join('\n').split(/\n\s*\n/);
+      out.push('<blockquote>'+paras.map(p=>p.trim()?'<p>'+inline(p.trim())+'</p>':'').join('')+'</blockquote>');
+      continue;
+    }
+    if(line.includes('|') && i+1<n && TABLE_SEP_RE.test(lines[i+1])){
+      const header = splitTableRow(line);
+      i += 2;
+      const rows = [];
+      while(i<n && lines[i].includes('|') && !isBlank(lines[i])){ rows.push(splitTableRow(lines[i])); i++; }
+      let t = '<div class="tbl-wrap"><table><thead><tr>'+header.map(c=>'<th>'+inline(c)+'</th>').join('')+'</tr></thead><tbody>';
+      rows.forEach(r=>{ t += '<tr>'+r.map(c=>'<td>'+inline(c)+'</td>').join('')+'</tr>'; });
+      t += '</tbody></table></div>';
+      out.push(t);
+      continue;
+    }
+    if(LIST_RE.test(line)){
+      const items = [];
+      while(i<n && LIST_RE.test(lines[i])){
+        const m = lines[i].match(LIST_RE);
+        items.push({indent:m[1].length, ordered:/\d/.test(m[2]), text:m[3]});
+        i++;
+      }
+      out.push(buildList(items, {i:0}, items[0].indent));
+      continue;
+    }
+    const buf = [line]; i++;
+    while(i<n && !isBlank(lines[i]) && !TAGLINE_RE.test(lines[i]) && !/^(#{1,6})\s+/.test(lines[i]) && !/^```/.test(lines[i]) && !/^>/.test(lines[i]) && !/^-{3,}\s*$/.test(lines[i]) && !LIST_RE.test(lines[i]) && !(lines[i].includes('|') && i+1<n && TABLE_SEP_RE.test(lines[i+1]))){
+      buf.push(lines[i]); i++;
+    }
+    out.push('<p>'+inline(buf.join(' '))+'</p>');
+  }
+  return out.join('\n');
+}
+
+/* ---------- carregamento dos artigos: fetch (hospedado) com fallback embutido (arquivo local) ---------- */
+function parseArticle(raw){
+  const lines = raw.replace(/\r\n/g,'\n').split('\n');
+  let title = '', bodyStart = 0;
+  if(lines[0] && /^#\s+/.test(lines[0])){
+    title = lines[0].replace(/^#\s+/,'').trim();
+    bodyStart = 1;
+  }
+  return { title, body: lines.slice(bodyStart).join('\n') };
+}
+function extractTags(raw){
+  const m = raw.match(/##\s*Etiquetas\s*\n([\s\S]*?)(?:\n##\s|\n?$)/i);
+  if(!m) return [];
+  return [...m[1].matchAll(/#([A-Za-z0-9]+)/g)].map(x=>x[1]);
+}
+async function loadArticles(){
+  const slugs = ARTICLE_ORDER.map(a=>a.slug);
+  try{
+    const texts = await Promise.all(slugs.map(s=>
+      fetch('wiki/'+s+'.md', {cache:'no-store'}).then(r=>{ if(!r.ok) throw new Error('status '+r.status); return r.text(); })
+    ));
+    slugs.forEach((s,idx)=>{ WIKI_RAW[s] = texts[idx]; });
+  }catch(e){
+    slugs.forEach(s=>{
+      const el = document.getElementById('wiki-src-'+s);
+      WIKI_RAW[s] = el ? el.textContent : '';
+    });
+  }
+}
+function buildIndexes(){
+  TITLE_TO_SLUG = {}; TAG_TO_SLUGS = {};
+  Object.keys(WIKI_ARTICLES).forEach(slug=>{ TITLE_TO_SLUG[WIKI_ARTICLES[slug].title] = slug; });
+  Object.keys(WIKI_ARTICLES).forEach(slug=>{
+    WIKI_ARTICLES[slug].tags.forEach(t=>{ (TAG_TO_SLUGS[t] = TAG_TO_SLUGS[t] || []).push(slug); });
+  });
+}
+
+/* ---------- roteamento e views ---------- */
+function parseHash(){
+  const h = location.hash.replace(/^#\/?/, '');
+  const parts = h.split('/').filter(Boolean);
+  if(parts[0] === 'tag' && parts[1]) return {type:'tag', value:decodeURIComponent(parts[1])};
+  if(parts[0] === 'artigo' && parts[1] && WIKI_ARTICLES[parts[1]]) return {type:'artigo', value:parts[1]};
+  return {type:'artigo', value:DEFAULT_SLUG};
+}
+function renderArticleView(slug){
+  const a = WIKI_ARTICLES[slug];
+  const meta = ARTICLE_ORDER.find(x=>x.slug===slug);
+  document.getElementById('doc').innerHTML =
+    '<p class="lede">'+(meta?escapeHtml(meta.group):'')+'</p><h1>'+escapeHtml(a.title)+'</h1>'+mdToHtml(a.body);
+}
+function renderTagView(tag){
+  const slugs = TAG_TO_SLUGS[tag] || [];
+  let html = '<p class="lede">Etiqueta</p><h1>#'+escapeHtml(tag)+'</h1>';
+  html += slugs.length
+    ? '<ul class="taglist-results">'+slugs.map(s=>'<li><a href="#/artigo/'+s+'">'+escapeHtml(WIKI_ARTICLES[s].title)+'</a></li>').join('')+'</ul>'
+    : '<p class="state">Nenhum artigo usa esta etiqueta.</p>';
+  document.getElementById('doc').innerHTML = html;
+}
+function normalize(s){
+  return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+}
+let sideSearchQuery = '';
+function onSideSearch(val){
+  sideSearchQuery = val;
+  renderSidebar(parseHash());
+}
+function renderSidebar(route){
+  const q = normalize(sideSearchQuery.trim());
+  let html = '';
+  if(q){
+    const matchTags = Object.keys(TAG_TO_SLUGS).filter(t=>normalize(t).includes(q)).sort();
+    if(matchTags.length){
+      html += '<div class="side-group">Etiquetas</div><div class="side-tags">'+matchTags.map(t=>{
+        const active = (route.type==='tag' && route.value===t) ? ' active' : '';
+        return '<a class="chip'+active+'" href="#/tag/'+encodeURIComponent(t)+'">#'+t+'</a>';
+      }).join('')+'</div>';
+    }
+    const matchArticles = ARTICLE_ORDER.filter(item=>{
+      const a = WIKI_ARTICLES[item.slug];
+      if(!a) return false;
+      return normalize(a.title).includes(q) || a.tags.some(t=>normalize(t).includes(q));
+    });
+    html += '<div class="side-group">Artigos</div>';
+    html += matchArticles.length ? matchArticles.map(item=>{
+      const a = WIKI_ARTICLES[item.slug];
+      const active = (route.type==='artigo' && route.value===item.slug) ? ' class="active"' : '';
+      return '<a href="#/artigo/'+item.slug+'"'+active+'>'+escapeHtml(a.title)+'</a>';
+    }).join('') : '<p class="side-empty">Nada encontrado.</p>';
+  } else {
+    let lastGroup = null;
+    ARTICLE_ORDER.forEach(item=>{
+      if(item.group !== lastGroup){ html += '<div class="side-group">'+escapeHtml(item.group)+'</div>'; lastGroup = item.group; }
+      const a = WIKI_ARTICLES[item.slug];
+      const active = (route.type==='artigo' && route.value===item.slug) ? ' class="active"' : '';
+      html += '<a href="#/artigo/'+item.slug+'"'+active+'>'+escapeHtml(a?a.title:item.slug)+'</a>';
+    });
+  }
+  document.getElementById('sideList').innerHTML = html;
+}
+function render(){
+  const route = parseHash();
+  if(route.type==='tag') renderTagView(route.value); else renderArticleView(route.value);
+  renderSidebar(route);
+}
+window.addEventListener('hashchange', render);
+
+async function init(){
+  await loadArticles();
+  ARTICLE_ORDER.forEach(({slug})=>{
+    const raw = WIKI_RAW[slug] || '';
+    const {title, body} = parseArticle(raw);
+    WIKI_ARTICLES[slug] = {title: title || slug, body, tags: extractTags(raw)};
+  });
+  buildIndexes();
+  render();
+}
+init();
+</script>
+</body>
+</html>
